@@ -6,7 +6,7 @@ metadata:
   labels:
     app: {{ .Values.appId }}
     app.kubernetes.io/name: {{ .Values.appId }}
-    app.kubernetes.io/version: {{ .Values.deployment.image.tag | quote }}
+    app.kubernetes.io/version: {{ .Values.deployment.image.tag | toString | trunc 63 | trimSuffix "-" | quote }}
     chart: "{{ .Chart.Name }}-{{ .Chart.Version }}"
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
@@ -42,7 +42,7 @@ spec:
       labels:
         app: {{ .Values.appId }}
         app.kubernetes.io/name: {{ .Values.appId | quote }}
-        app.kubernetes.io/version: {{ .Values.deployment.image.tag | quote }}
+        app.kubernetes.io/version: {{ .Values.deployment.image.tag | toString | trunc 63 | trimSuffix "-" | quote }}
         {{- range $key, $val := .Values.deployment.labels }}
         {{ $key }}: {{ $val | quote }}
         {{- end }}
