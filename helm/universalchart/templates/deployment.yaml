@@ -146,9 +146,15 @@ spec:
           requests:
             memory: {{ .Values.deployment.resources.requests.memory }}
             cpu: {{ .Values.deployment.resources.requests.cpu }}
+            {{- with index .Values.deployment.resources.requests "ephemeral-storage" }}
+            ephemeral-storage: {{ . }}
+            {{- end }}
           limits:
             memory: {{ .Values.deployment.resources.limits.memory }}
             cpu: {{ .Values.deployment.resources.limits.cpu }}
+            {{- with index .Values.deployment.resources.limits "ephemeral-storage" }}
+            ephemeral-storage: {{ . }}
+            {{- end }}
       {{- end }}
       {{- if .Values.deployment.probes.enabled }}
       {{- with .Values.deployment.probes.content }}
