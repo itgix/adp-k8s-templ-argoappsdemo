@@ -61,7 +61,7 @@ itgix-portal:
       alb.ingress.kubernetes.io/actions.response-503: |
         {"type":"fixed-response","fixedResponseConfig":{"contentType":"text/plain","statusCode":"503","messageBody":"503 Service Unavailable"}}
       alb.ingress.kubernetes.io/ssl-redirect: "443"
-      alb.ingress.kubernetes.io/group.name: public-itgix-portal
+      alb.ingress.kubernetes.io/group.name: public
       alb.ingress.kubernetes.io/healthcheck-path: /health-check
       alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
       alb.ingress.kubernetes.io/scheme: internet-facing
@@ -80,13 +80,12 @@ itgix-portal:
   service:
     enabled: true
     external: false
-    type: LoadBalancer
+    type: ClusterIP
     ports:
     - name: application
       port: !!integer 80
       protocol: TCP
       targetPort: !!integer 80
-      nodePort: !!integer 30001
 
   serviceAccount:
     enabled: false
